@@ -19,7 +19,7 @@ Claude, ChatGPT, Antigravity, Cursor, Claude Code 등 MCP를 지원하는 AI 도
 > 배포된 MCP URL: **`https://saenggibu-inspect-mcp.vercel.app/api/mcp`** *(직접 Vercel에 배포한 경우 본인 도메인으로 대체)*
 
 1. **Claude (웹 · 데스크톱)**
-   - **설정(Settings) → 커넥터(Connectors) → 사용자 지정 커넥터 추가**
+   - **설정(Settings) → 플러그인 → 커넥터(Connectors) → 커스텀 커넥터 추가**
    - 이름: `생기부 점검` / URL: `https://saenggibu-inspect-mcp.vercel.app/api/mcp` 입력 후 저장
 2. **ChatGPT (웹)**
    - **설정 → 앱 및 커넥터(Apps & Connectors)**에서 사용자 지정 MCP 커넥터 추가
