@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 고등학교 생기부 점검 MCP 서버</title>
+  <style>
+    :root { --bg:#f7fafb; --card:#ffffff; --ink:#0f1f24; --muted:#52656c; --line:#dce5e8; --accent:#0f766e; --accent-soft:#e6f4f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    main { max-width:860px; margin:40px auto; padding:0 20px 64px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:700; }
+    h1 { margin:12px 0 8px; font-size:28px; letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 24px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
+    h2 { margin:0 0 10px; font-size:17px; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    li { margin:6px 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#eef3f5; padding:2px 6px; border-radius:6px; font-size:13px; }
+    pre { margin:10px 0 0; padding:14px; background:#0f1f24; color:#e6f4f1; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; }
+    pre code { background:none; padding:0; color:inherit; }
+    .endpoint { font-size:15px; font-weight:700; color:var(--accent); word-break:break-all; }
+    .note { font-size:13px; color:var(--muted); margin-top:10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">MCP 2025-03-26 · Zero-dependency · Free</span>
+    <h1>2026 고등학교 생기부 점검 MCP 서버</h1>
+    <p class="lead">2026학년도 학교생활기록부 기재 금지 항목, 대입 블라인드 원칙(학교·지역 유추 금지), 영어 약자·단위 기준, 나이스(NEIS) 특수문자·바이트를 AI 클라이언트에서 즉시 점검하는 Model Context Protocol 서버입니다.</p>
+
+    <section class="card">
+      <h2>원격 Streamable HTTP 엔드포인트</h2>
+      <div class="endpoint" id="ep">/api/mcp</div>
+      <p class="note">API 키 없이 무료로 동작하며, 요청 본문을 저장하거나 로그로 남기지 않습니다.</p>
+      <pre><code id="cfg">{
+  "mcpServers": {
+    "saenggibu-inspect": {
+      "url": "https://your-domain.vercel.app/api/mcp"
+    }
+  }
+}</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>제공 도구 (Tools)</h2>
+      <ul>
+        <li><code>inspect_saenggibu_text</code> — 2026 기재요령·블라인드·영어 약자·맞춤법·특수문자 종합 점검 (개인정보 자동 마스킹)</li>
+        <li><code>check_blind_violations</code> — 교명·교훈/상징·학교 유형/기숙사·지역명/지역 교육청·특정 대학/기관 블라인드 위반 집중 점검</li>
+        <li><code>check_english_abbreviations</code> — 보편 영어 약자·과학/수학 단위 허용, 상호명 금지, 전공자용 전문 약어 판별</li>
+        <li><code>get_prohibited_rules</code> — 2026 기재 금지 항목·강화 원칙(AI 문구·학생 초안·과제형 수행평가)·블라인드 사례표·우회 표현 팁 조회</li>
+        <li><code>check_neis_bytes</code> — 2026 NEIS 기준 영역별 바이트·글자 수(세특·창체 500자 / 행특 300자) 초과 계산</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>원칙 및 유의사항</h2>
+      <ul>
+        <li>2026학년도 기재요령(생성형 AI 활용 문구 그대로 입력 금지)에 따라 학생부에 그대로 입력할 완성 문장을 대필하지 않고 수정 방향과 용어 치환·오탈자 교정만 제시합니다.</li>
+        <li>최종 기재 적절성은 입력 주체인 교사 및 학교 학업성적관리위원회(해당 학년도 학교생활기록부 기재요령) 기준에 따릅니다.</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const url = location.origin + "/api/mcp";
+    document.getElementById("ep").textContent = url;
+    document.getElementById("cfg").textContent = JSON.stringify({ mcpServers: { "saenggibu-inspect": { url } } }, null, 2);
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "saenggibu-inspect-mcp",
+  "version": "1.0.0",
+  "description": "2026학년도 고등학교 학교생활기록부(생기부) 기재 금지 항목 · 대입 블라인드 원칙 · 영어 약자 · NEIS 바이트 점검 MCP 서버 (Zero-dependency, stdio + Streamable HTTP)",
+  "type": "module",
+  "main": "src/mcp-server.mjs",
+  "bin": {
+    "saenggibu-inspect-mcp": "./bin/stdio.mjs"
+  },
+  "scripts": {
+    "mcp": "node bin/stdio.mjs",
+    "start": "node server.mjs",
+    "test": "node test/mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "saenggibu",
+    "생기부",
+    "학교생활기록부",
+    "기재요령",
+    "블라인드",
+    "고등학교",
+    "NEIS",
+    "2026"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KKHLAND/saenggibu-inspect-mcp.git"
+  }
+}
