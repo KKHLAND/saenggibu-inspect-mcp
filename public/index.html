@@ -5,66 +5,150 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>2026 고등학교 생기부 점검 MCP 서버</title>
   <style>
-    :root { --bg:#f7fafb; --card:#ffffff; --ink:#0f1f24; --muted:#52656c; --line:#dce5e8; --accent:#0f766e; --accent-soft:#e6f4f1; }
+    :root { --bg:#f5f9fa; --card:#ffffff; --ink:#0f1f24; --muted:#4f646b; --line:#d8e4e8; --accent:#0f766e; --accent-hover:#0d5f59; --accent-soft:#e6f4f1; --warn-bg:#fff8eb; --warn-line:#f3d299; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
-    main { max-width:860px; margin:40px auto; padding:0 20px 64px; }
-    .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:700; }
+    main { max-width:880px; margin:36px auto; padding:0 20px 72px; }
+    .badge { display:inline-block; padding:4px 11px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:12px; font-weight:700; }
     h1 { margin:12px 0 8px; font-size:28px; letter-spacing:-0.02em; }
-    .lead { color:var(--muted); margin:0 0 24px; }
+    .lead { color:var(--muted); margin:0 0 24px; font-size:15px; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
     h2 { margin:0 0 10px; font-size:17px; }
-    ul { margin:8px 0 0; padding-left:20px; }
+    h3 { margin:14px 0 6px; font-size:15px; color:var(--accent); }
+    ul, ol { margin:6px 0 0; padding-left:20px; }
     li { margin:6px 0; }
     code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#eef3f5; padding:2px 6px; border-radius:6px; font-size:13px; }
     pre { margin:10px 0 0; padding:14px; background:#0f1f24; color:#e6f4f1; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; }
     pre code { background:none; padding:0; color:inherit; }
-    .endpoint { font-size:15px; font-weight:700; color:var(--accent); word-break:break-all; }
-    .note { font-size:13px; color:var(--muted); margin-top:10px; }
+    .url-box { display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--accent-soft); border:1px solid #b6dfd7; border-radius:10px; padding:12px 14px; margin:10px 0 6px; }
+    .endpoint { font-size:15px; font-weight:700; color:var(--accent); word-break:break-all; flex:1; min-width:220px; }
+    button { cursor:pointer; border:0; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:700; background:var(--accent); color:#fff; transition:background .15s; }
+    button:hover { background:var(--accent-hover); }
+    button.ghost { background:#e7eff1; color:var(--ink); }
+    button.ghost:hover { background:#d6e4e8; }
+    .note { font-size:13px; color:var(--muted); margin:8px 0 0; }
+    .warn { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:12px 14px; font-size:13.5px; margin-top:12px; }
+    textarea { width:100%; min-height:84px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:14px; resize:vertical; }
+    .row { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+    #testOut { white-space:pre-wrap; background:#f8fbfc; border:1px solid var(--line); border-radius:10px; padding:12px; margin-top:10px; font-size:13.5px; display:none; }
+    .prompts { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-top:10px; }
+    .prompt-chip { background:#f4f8f9; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13.5px; }
   </style>
 </head>
 <body>
   <main>
-    <span class="badge">MCP 2025-03-26 · Zero-dependency · Free</span>
+    <span class="badge">2026 고등학교 기재요령 · MCP 2025-03-26 · 무료 · API 키 불필요</span>
     <h1>2026 고등학교 생기부 점검 MCP 서버</h1>
-    <p class="lead">2026학년도 학교생활기록부 기재 금지 항목, 대입 블라인드 원칙(학교·지역 유추 금지), 영어 약자·단위 기준, 나이스(NEIS) 특수문자·바이트를 AI 클라이언트에서 즉시 점검하는 Model Context Protocol 서버입니다.</p>
+    <p class="lead">Claude, ChatGPT, Antigravity, Cursor 등에 아래 주소 한 줄만 연결하면 <strong>기재 금지 항목 · 대입 블라인드 원칙 · 영어 약자 · NEIS 바이트</strong>를 즉시 점검할 수 있습니다.</p>
 
     <section class="card">
-      <h2>원격 Streamable HTTP 엔드포인트</h2>
-      <div class="endpoint" id="ep">/api/mcp</div>
-      <p class="note">API 키 없이 무료로 동작하며, 요청 본문을 저장하거나 로그로 남기지 않습니다.</p>
+      <h2>1. MCP 연결 주소 (복사해서 바로 등록)</h2>
+      <div class="url-box">
+        <span class="endpoint" id="ep">/api/mcp</span>
+        <button type="button" id="copyUrlBtn">주소 복사</button>
+      </div>
+      <p class="note">프로그램 설치나 API 키 없이 무료로 동작하며, 입력한 문장을 서버에 저장하거나 로그로 남기지 않습니다.</p>
+
+      <h3>Claude (웹 · 데스크톱) 연결 방법</h3>
+      <ol>
+        <li>Claude 화면에서 <strong>설정(Settings) → 커넥터(Connectors)</strong>로 이동합니다.</li>
+        <li><strong>사용자 지정 커넥터 추가(Add custom connector)</strong>를 누릅니다.</li>
+        <li>이름에 <code>생기부 점검</code>, URL에 위 <strong>MCP 연결 주소</strong>를 붙여넣고 저장합니다.</li>
+      </ol>
+
+      <h3>ChatGPT (웹) 연결 방법</h3>
+      <ol>
+        <li>ChatGPT <strong>설정 → 앱 및 커넥터(Apps &amp; Connectors)</strong>에서 사용자 지정 MCP 커넥터를 추가합니다.</li>
+        <li>URL에 위 <strong>MCP 연결 주소</strong>를 입력해 연결합니다.</li>
+      </ol>
+
+      <h3>Antigravity · Cursor · Claude Code 설정 (JSON)</h3>
       <pre><code id="cfg">{
   "mcpServers": {
     "saenggibu-inspect": {
-      "url": "https://your-domain.vercel.app/api/mcp"
+      "url": "https://saenggibu-inspect-mcp.vercel.app/api/mcp"
     }
   }
 }</code></pre>
+      <div class="row">
+        <button type="button" class="ghost" id="copyCfgBtn">JSON 설정 복사</button>
+      </div>
     </section>
 
     <section class="card">
-      <h2>제공 도구 (Tools)</h2>
+      <h2>2. 연결 후 채팅창 질문 예시</h2>
+      <div class="prompts">
+        <div class="prompt-chip">“아래 1학년 자율활동 문장에 2026 기재 금지 항목이나 블라인드 위반이 있는지 점검해 줘.”</div>
+        <div class="prompt-chip">“이 세특 문장의 영어 약자(AI, GPS, CRISPR, YouTube 등) 허용 여부를 확인해 줘.”</div>
+        <div class="prompt-chip">“이 행특 문장이 2026 NEIS 300자(900바이트)를 넘는지 계산해 줘.”</div>
+        <div class="prompt-chip">“2026 대입 블라인드 위반 사례표랑 과제형 수행평가 금지 기준 알려 줘.”</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 바로 동작 테스트해 보기 (/api/mcp 라이브 호출)</h2>
+      <textarea id="sampleInput">OO고 축제와 본교의 교훈을 실천하며 남양주시 소재 하천 수질을 조사하고 YouTube 영상을 참고해 R&amp;E 보고서를 작성함.</textarea>
+      <div class="row">
+        <button type="button" id="runTestBtn">점검 테스트 실행</button>
+        <span class="note" style="margin:0">실제 <code>/api/mcp</code> 엔드포인트의 <code>inspect_saenggibu_text</code> 도구를 호출합니다.</span>
+      </div>
+      <div id="testOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. 제공 도구 (Tools 5종) · 리소스 · 원칙</h2>
       <ul>
-        <li><code>inspect_saenggibu_text</code> — 2026 기재요령·블라인드·영어 약자·맞춤법·특수문자 종합 점검 (개인정보 자동 마스킹)</li>
+        <li><code>inspect_saenggibu_text</code> — 2026 기재요령·블라인드·영어 약자·맞춤법·나이스 특수문자 종합 점검 (개인정보 자동 마스킹)</li>
         <li><code>check_blind_violations</code> — 교명·교훈/상징·학교 유형/기숙사·지역명/지역 교육청·특정 대학/기관 블라인드 위반 집중 점검</li>
         <li><code>check_english_abbreviations</code> — 보편 영어 약자·과학/수학 단위 허용, 상호명 금지, 전공자용 전문 약어 판별</li>
         <li><code>get_prohibited_rules</code> — 2026 기재 금지 항목·강화 원칙(AI 문구·학생 초안·과제형 수행평가)·블라인드 사례표·우회 표현 팁 조회</li>
         <li><code>check_neis_bytes</code> — 2026 NEIS 기준 영역별 바이트·글자 수(세특·창체 500자 / 행특 300자) 초과 계산</li>
       </ul>
-    </section>
-
-    <section class="card">
-      <h2>원칙 및 유의사항</h2>
-      <ul>
-        <li>2026학년도 기재요령(생성형 AI 활용 문구 그대로 입력 금지)에 따라 학생부에 그대로 입력할 완성 문장을 대필하지 않고 수정 방향과 용어 치환·오탈자 교정만 제시합니다.</li>
-        <li>최종 기재 적절성은 입력 주체인 교사 및 학교 학업성적관리위원회(해당 학년도 학교생활기록부 기재요령) 기준에 따릅니다.</li>
-      </ul>
+      <div class="warn">
+        <strong>선생님 유의사항</strong><br />
+        • 학생 성명 등 개인 식별 정보는 빼고 서술형 문장만 입력해 주세요.<br />
+        • 2026학년도 기재요령(생성형 AI 활용 문구 그대로 입력 금지)에 따라 완성 문장 대필은 하지 않으며, 수정 방향과 용어 치환만 안내합니다.<br />
+        • 최종 기재 적절성은 교사 및 학교 학업성적관리위원회(해당 학년도 기재요령) 기준에 따릅니다.
+      </div>
     </section>
   </main>
   <script>
     const url = location.origin + "/api/mcp";
+    const cfgText = JSON.stringify({ mcpServers: { "saenggibu-inspect": { url } } }, null, 2);
     document.getElementById("ep").textContent = url;
-    document.getElementById("cfg").textContent = JSON.stringify({ mcpServers: { "saenggibu-inspect": { url } } }, null, 2);
+    document.getElementById("cfg").textContent = cfgText;
+
+    const copy = async (text, btn, label) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "복사됨!";
+        setTimeout(() => { btn.textContent = label; }, 1600);
+      } catch { btn.textContent = "직접 선택해 복사하세요"; }
+    };
+    document.getElementById("copyUrlBtn").addEventListener("click", (e) => copy(url, e.target, "주소 복사"));
+    document.getElementById("copyCfgBtn").addEventListener("click", (e) => copy(cfgText, e.target, "JSON 설정 복사"));
+
+    document.getElementById("runTestBtn").addEventListener("click", async () => {
+      const out = document.getElementById("testOut");
+      out.style.display = "block";
+      out.textContent = "점검 중...";
+      try {
+        const res = await fetch("/api/mcp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "tools/call",
+            params: { name: "inspect_saenggibu_text", arguments: { text: document.getElementById("sampleInput").value, area: "세부능력및특기사항" } }
+          })
+        });
+        const data = await res.json();
+        out.textContent = data?.result?.content?.[0]?.text || JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "호출 오류: " + err.message;
+      }
+    });
   </script>
 </body>
 </html>
